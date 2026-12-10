@@ -1,0 +1,270 @@
+{
+  "dataset_size": 786,
+  "train_size": 628,
+  "test_size": 158,
+  "classes": [
+    "High",
+    "Low",
+    "Medium"
+  ],
+  "selected_model": "TfidfVectorizer + LogisticRegression",
+  "selected_vectorizer": "TfidfVectorizer",
+  "selected_classifier": "LogisticRegression",
+  "selected_test_accuracy": 1.0,
+  "selected_test_f1_macro": 1.0,
+  "selected_cv_f1_macro": 1.0,
+  "benchmarks": [
+    {
+      "name": "TfidfVectorizer + LogisticRegression",
+      "vectorizer": "TfidfVectorizer",
+      "classifier": "LogisticRegression",
+      "test_accuracy": 1.0,
+      "test_f1_macro": 1.0,
+      "cv_f1_macro_mean": 1.0,
+      "train_eval_ms": 471.04,
+      "classification_report": {
+        "High": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 52.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        }
+      }
+    },
+    {
+      "name": "TfidfVectorizer + RandomForestClassifier",
+      "vectorizer": "TfidfVectorizer",
+      "classifier": "RandomForestClassifier",
+      "test_accuracy": 1.0,
+      "test_f1_macro": 1.0,
+      "cv_f1_macro_mean": 1.0,
+      "train_eval_ms": 3556.64,
+      "classification_report": {
+        "High": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 52.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        }
+      }
+    },
+    {
+      "name": "TfidfVectorizer + DecisionTreeClassifier",
+      "vectorizer": "TfidfVectorizer",
+      "classifier": "DecisionTreeClassifier",
+      "test_accuracy": 1.0,
+      "test_f1_macro": 1.0,
+      "cv_f1_macro_mean": 0.9824,
+      "train_eval_ms": 278.38,
+      "classification_report": {
+        "High": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 52.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        }
+      }
+    },
+    {
+      "name": "CountVectorizer + LogisticRegression",
+      "vectorizer": "CountVectorizer",
+      "classifier": "LogisticRegression",
+      "test_accuracy": 1.0,
+      "test_f1_macro": 1.0,
+      "cv_f1_macro_mean": 1.0,
+      "train_eval_ms": 380.2,
+      "classification_report": {
+        "High": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 52.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        }
+      }
+    },
+    {
+      "name": "CountVectorizer + RandomForestClassifier",
+      "vectorizer": "CountVectorizer",
+      "classifier": "RandomForestClassifier",
+      "test_accuracy": 1.0,
+      "test_f1_macro": 1.0,
+      "cv_f1_macro_mean": 1.0,
+      "train_eval_ms": 3099.76,
+      "classification_report": {
+        "High": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 52.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        }
+      }
+    },
+    {
+      "name": "CountVectorizer + DecisionTreeClassifier",
+      "vectorizer": "CountVectorizer",
+      "classifier": "DecisionTreeClassifier",
+      "test_accuracy": 1.0,
+      "test_f1_macro": 1.0,
+      "cv_f1_macro_mean": 1.0,
+      "train_eval_ms": 264.62,
+      "classification_report": {
+        "High": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 52.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 158.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Smart Order AI System{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-slate-900 text-white shadow-sm sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="/" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-white shadow">
+            AI
+          </div>
+          <div>
+            <div class="font-semibold text-sm sm:text-base leading-tight">Smart Order AI</div>
+            <div class="text-xs text-slate-400">FastAPI &bull; Scikit-learn &bull; OpenAI &bull; Supabase</div>
+          </div>
+        </a>
+
+        <nav class="flex items-center gap-1 sm:gap-2 text-sm">
+          <a href="/"
+             class="px-3 py-2 rounded-lg font-medium transition {% if active_page == 'dashboard' %}bg-indigo-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+            Đơn hàng
+          </a>
+          <a href="/logs"
+             class="px-3 py-2 rounded-lg font-medium transition {% if active_page == 'logs' %}bg-indigo-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+            OrderLogs & Email AI
+          </a>
+          <a href="/architecture"
+             class="px-3 py-2 rounded-lg font-medium transition {% if active_page == 'architecture' %}bg-indigo-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+            Mô hình & Hệ thống
+          </a>
+          <a href="/docs" target="_blank"
+             class="hidden sm:inline-flex px-3 py-2 rounded-lg font-medium text-emerald-300 hover:bg-slate-800 transition">
+            API Docs ↗
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    ITA203 &mdash; Phát triển ứng dụng AI với Python &bull; Assignment Hệ thống Phân loại & Đánh giá Đơn hàng Tự động
+  </footer>
+</body>
+</html>

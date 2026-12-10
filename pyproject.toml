@@ -1,0 +1,10 @@
+[project]
+name = "smart-order-ai-fastapi"
+version = "1.0.0"
+description = "Smart Order Classification and Automated Response System using FastAPI, SQLAlchemy Async, Scikit-learn, OpenAI, Supabase, and Vercel"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+

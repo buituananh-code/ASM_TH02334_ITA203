@@ -1,0 +1,25 @@
+# Python & Virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environment & Local DB
+.env
+.env.local
+*.db
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Vercel
+.vercel/
+
+# IDE
+.vscode/
+.idea/

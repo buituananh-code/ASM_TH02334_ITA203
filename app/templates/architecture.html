@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Mô hình AI & Kiến trúc Hệ thống - Smart Order AI{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+    <div class="text-xs font-medium text-slate-500 uppercase">Database Engine</div>
+    <div class="mt-1 text-base font-bold text-slate-900">{{ db_mode }}</div>
+    <div class="mt-2 text-xs {% if db_ok %}text-emerald-700{% else %}text-rose-700{% endif %}">
+      Trạng thái: {{ 'Connected (' ~ db_detail ~ ')' if db_ok else 'Error: ' ~ db_detail }}
+    </div>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+    <div class="text-xs font-medium text-slate-500 uppercase">ML Model (.pkl)</div>
+    <div class="mt-1 text-base font-bold text-slate-900">{{ metrics.get('selected_model', 'Chưa nạp') }}</div>
+    <div class="mt-2 text-xs {% if ml_loaded %}text-emerald-700{% else %}text-rose-700{% endif %}">
+      Trạng thái: {{ 'Loaded & Ready' if ml_loaded else 'Missing .pkl file' }}
+    </div>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+    <div class="text-xs font-medium text-slate-500 uppercase">OpenAI LLM ({{ openai_model }})</div>
+    <div class="mt-1 text-base font-bold text-slate-900">BackgroundTasks Async</div>
+    <div class="mt-2 text-xs {% if openai_configured %}text-emerald-700{% else %}text-amber-700{% endif %}">
+      Trạng thái: {{ 'API Key Configured' if openai_configured else 'Chưa cấu hình OPENAI_API_KEY' }}
+    </div>
+  </div>
+</div>
+
+<!-- ML Benchmark Table -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-6">
+  <div class="p-5 border-b border-slate-200">
+    <h2 class="text-base font-semibold text-slate-900">
+      Đánh giá &amp; So sánh Mô hình Phân loại Đơn hàng (Scikit-learn)
+    </h2>
+    <p class="text-xs text-slate-500 mt-1">
+      Tập dữ liệu: {{ metrics.get('dataset_size', 0) }} mẫu (Train: {{ metrics.get('train_size', 0) }} / Test: {{ metrics.get('test_size', 0) }}).
+      Tiền xử lý: Chuẩn hóa văn bản Unicode + Vector hóa (TF-IDF / CountVectorizer).
+    </p>
+  </div>
+
+  {% if metrics.get('benchmarks') %}
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+        <tr>
+          <th class="px-4 py-3 text-left font-semibold">Pipeline (Vectorizer + Classifier)</th>
+          <th class="px-4 py-3 text-right font-semibold">Test Accuracy</th>
+          <th class="px-4 py-3 text-right font-semibold">Test F1-Macro</th>
+          <th class="px-4 py-3 text-right font-semibold">5-Fold CV F1</th>
+          <th class="px-4 py-3 text-right font-semibold">Thời gian (ms)</th>
+          <th class="px-4 py-3 text-center font-semibold">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for row in metrics.benchmarks %}
+        <tr class="{% if row.name == metrics.selected_model %}bg-indigo-50/50{% endif %}">
+          <td class="px-4 py-3 font-medium text-slate-900">{{ row.name }}</td>
+          <td class="px-4 py-3 text-right font-mono">{{ (row.test_accuracy * 100) | round(2) }}%</td>
+          <td class="px-4 py-3 text-right font-mono">{{ (row.test_f1_macro * 100) | round(2) }}%</td>
+          <td class="px-4 py-3 text-right font-mono">{{ (row.cv_f1_macro_mean * 100) | round(2) }}%</td>
+          <td class="px-4 py-3 text-right font-mono text-slate-600">{{ row.train_eval_ms }}</td>
+          <td class="px-4 py-3 text-center">
+            {% if row.name == metrics.selected_model %}
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">Selected (.pkl)</span>
+            {% else %}
+            <span class="text-xs text-slate-400">Evaluated</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="p-6 text-sm text-slate-500">Chưa có dữ liệu benchmark. Hãy chạy <code>python ml/train_model.py</code>.</div>
+  {% endif %}
+</div>
+
+<!-- Security & Architecture Notes -->
+<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+  <h2 class="text-base font-semibold text-slate-900 mb-3">Bảo mật API Key &amp; Triển khai Serverless</h2>
+  <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
+    <li>Toàn bộ REST API nghiệp vụ (<code>/api/orders</code>, <code>/api/predict</code>, <code>/api/logs</code>, <code>/api/model-info</code>) yêu cầu header <code>X-API-Key</code> khớp biến môi trường <code>API_KEY</code>.</li>
+    <li>Kết nối PostgreSQL Supabase sử dụng <strong>SQLAlchemy Async (<code>asyncpg</code>)</strong> qua <strong>Supavisor cổng 6543</strong> với <code>statement_cache_size=0</code> và <code>NullPool</code> cho môi trường serverless Vercel.</li>
+    <li>Tác vụ gọi <strong>OpenAI API</strong> cho đơn hàng <code>High</code> chạy bất đồng bộ trong <code>BackgroundTasks</code> để không làm chậm thời gian phản hồi HTTP của người dùng.</li>
+  </ul>
+</div>
+{% endblock %}

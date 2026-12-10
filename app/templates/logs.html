@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}OrderLogs & Email AI - Smart Order AI{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+  <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div>
+      <h1 class="text-lg font-bold text-slate-900">OrderLogs &amp; Email Phản hồi Tự động (OpenAI)</h1>
+      <p class="text-xs text-slate-500">
+        Kết quả từ <code>BackgroundTasks</code> khi xử lý đơn hàng Priority High và lịch sử thao tác hệ thống.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2 text-xs">
+      <a href="/logs"
+         class="px-3 py-1.5 rounded-lg font-medium border {% if not filter_action %}bg-slate-900 text-white border-slate-900{% else %}bg-white text-slate-700 border-slate-300{% endif %}">
+        Tất cả
+      </a>
+      <a href="/logs?action=AI_EMAIL_DRAFT"
+         class="px-3 py-1.5 rounded-lg font-medium border {% if filter_action == 'AI_EMAIL_DRAFT' %}bg-indigo-600 text-white border-indigo-600{% else %}bg-white text-slate-700 border-slate-300{% endif %}">
+        Chỉ Email AI (OpenAI)
+      </a>
+      <a href="/logs?action=ORDER_CREATED"
+         class="px-3 py-1.5 rounded-lg font-medium border {% if filter_action == 'ORDER_CREATED' %}bg-slate-900 text-white border-slate-900{% else %}bg-white text-slate-700 border-slate-300{% endif %}">
+        Tạo đơn
+      </a>
+    </div>
+  </div>
+
+  {% if logs %}
+  <div class="divide-y divide-slate-200">
+    {% for log in logs %}
+    <div class="p-5 {% if log.action == 'AI_EMAIL_DRAFT' %}bg-indigo-50/20{% endif %}">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <a href="/orders/{{ log.order_id }}" class="font-mono text-xs font-semibold text-indigo-600 hover:underline">
+            Order #{{ log.order_id }}
+          </a>
+          <span class="px-2 py-0.5 rounded text-xs font-semibold {% if log.action == 'AI_EMAIL_DRAFT' %}bg-indigo-100 text-indigo-800{% else %}bg-slate-100 text-slate-700{% endif %}">
+            {{ log.action }}
+          </span>
+          <span class="px-2 py-0.5 rounded text-xs font-medium {% if log.priority_at_log == 'High' %}bg-rose-100 text-rose-700{% elif log.priority_at_log == 'Medium' %}bg-amber-100 text-amber-700{% else %}bg-sky-100 text-sky-700{% endif %}">
+            {{ log.priority_at_log }}
+          </span>
+          <span class="px-2 py-0.5 rounded text-xs font-medium {% if log.status == 'success' %}bg-emerald-100 text-emerald-700{% elif log.status == 'skipped' %}bg-amber-100 text-amber-700{% else %}bg-rose-100 text-rose-700{% endif %}">
+            {{ log.status }}
+          </span>
+          {% if log.llm_model %}
+          <span class="text-xs text-slate-500">&bull; {{ log.llm_model }}</span>
+          {% endif %}
+        </div>
+        <span class="text-xs text-slate-400">
+          {{ log.created_at.strftime('%d/%m/%Y %H:%M:%S') if log.created_at else '' }}
+        </span>
+      </div>
+
+      {% if log.email_subject %}
+      <div class="text-sm font-semibold text-slate-900 mb-1.5">{{ log.email_subject }}</div>
+      {% endif %}
+      {% if log.email_body %}
+      <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-700 bg-white rounded-lg border border-slate-200 p-3">{{ log.email_body }}</pre>
+      {% endif %}
+      {% if log.error_message %}
+      <div class="mt-2 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded p-2">
+        {{ log.error_message }}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="p-10 text-center text-sm text-slate-500">Chưa có bản ghi OrderLogs nào.</div>
+  {% endif %}
+</div>
+{% endblock %}
