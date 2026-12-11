@@ -47,13 +47,13 @@ def load_dataset(path: Path) -> tuple[list[str], list[str]]:
 def build_candidates() -> list[tuple[str, str, str, Pipeline]]:
     """Build candidate Pipelines pairing vectorizers with the 3 required classifiers."""
     vectorizers = [
-        ("TfidfVectorizer", lambda: TfidfVectorizer(ngram_range=(1, 2), min_df=1, max_features=5000)),
-        ("CountVectorizer", lambda: CountVectorizer(ngram_range=(1, 2), min_df=1, max_features=5000)),
+        ("TfidfVectorizer", lambda: TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=1, max_features=8000)),
+        ("CountVectorizer", lambda: CountVectorizer(ngram_range=(1, 2), min_df=1, max_features=8000)),
     ]
     classifiers = [
-        ("LogisticRegression", lambda: LogisticRegression(max_iter=1000, random_state=42)),
-        ("RandomForestClassifier", lambda: RandomForestClassifier(n_estimators=150, random_state=42)),
-        ("DecisionTreeClassifier", lambda: DecisionTreeClassifier(max_depth=25, random_state=42)),
+        ("LogisticRegression", lambda: LogisticRegression(C=4.0, max_iter=1000, random_state=42)),
+        ("RandomForestClassifier", lambda: RandomForestClassifier(n_estimators=180, random_state=42)),
+        ("DecisionTreeClassifier", lambda: DecisionTreeClassifier(max_depth=30, random_state=42)),
     ]
 
     candidates = []

@@ -11,7 +11,7 @@ HIGH_TEMPLATES = [
     "Urgent express replacement for {item}, customer production line stopped today",
     "Khẩn cấp giao hỏa tốc trong ngày {item} cho bệnh viện đang thiếu thiết bị",
     "VIP client needs same-day delivery of {item} before conference tonight",
-    "Đơn hàng gấp giao ngay trong 2 giờ {item} vì thiết bị cũ bị hỏng nặng",
+    "Đơn hàng gấp giao ngay trong {urgent_time} {item} vì thiết bị cũ bị hỏng nặng",
     "Critical server outage requires immediate dispatch of {item} ASAP",
     "Yêu cầu giao gấp trong hôm nay {item} hàng dễ hư hỏng",
     "Emergency priority order {item} deadline strictly before 5 PM today",
@@ -19,7 +19,7 @@ HIGH_TEMPLATES = [
     "Defective {item} warranty replacement needed urgently right away",
     "Cần gấp {item} thay thế sự cố mất kết nối hệ thống tại chi nhánh chính",
     "High priority supply {item} express air freight immediately",
-    "Đơn hỏa tốc {item} khách hàng thanh toán trước cần nhận ngay buổi chiều",
+    "Đơn hỏa tốc {item} khách hàng thanh toán trước cần nhận trong {urgent_time}",
     "System down emergency spare {item} dispatch immediately with courier",
     "Lỗi nghiêm trọng cần đổi trả gấp {item} trong ngày hôm nay cho khách",
     "Gấp lắm rồi giao liền {item} cho dự án bàn giao ngày mai",
@@ -27,62 +27,70 @@ HIGH_TEMPLATES = [
     "Sự cố khẩn cấp nhà máy cần ngay {item} để vận hành dây chuyền",
     "Flash VIP order {item} same day delivery guaranteed deadline",
     "Cảnh báo thiếu hàng nghiêm trọng cần bổ sung gấp {item} ngay lập tức",
-    "Giao gấp {item} trước trưa nay khách đang chờ triển khai",
+    "Giao gấp {item} trong {urgent_time} khách đang chờ triển khai",
     "Immediate dispatch needed for {item} urgent order",
     "Hỏa tốc {item} sự cố khẩn cần xử lý liền",
+    "Tôi cần nhận {item} trong {urgent_time} vì đang cần rất gấp",
 ]
 
 MEDIUM_TEMPLATES = [
-    "Standard delivery order for {item} within 3 to 5 business days",
-    "Đơn hàng thông thường mua {item} giao tiêu chuẩn trong tuần này",
+    "Standard delivery order for {item} within {medium_time}",
+    "Đơn hàng thông thường mua {item} giao tiêu chuẩn trong {medium_time}",
     "Regular office restock of {item} scheduled for next Wednesday",
-    "Khách hàng đặt mua {item} giao giờ hành chính từ 2 đến 4 ngày",
+    "Khách hàng đặt mua {item} giao giờ hành chính trong {medium_time}",
     "Normal priority purchase {item} for retail store inventory",
-    "Đặt hàng {item} phục vụ nhân viên mới nhận việc vào tuần sau",
+    "Đặt hàng {item} phục vụ nhân viên mới nhận việc trong {medium_time}",
     "Standard shipping {item} gift wrapped for upcoming weekend",
-    "Mua bổ sung {item} cho văn phòng giao hàng bình thường không quá gấp",
+    "Mua bổ sung {item} cho văn phòng giao hàng bình thường trong {medium_time}",
     "Online order {item} standard courier tracking requested",
     "Đơn thương mại điện tử {item} giao hàng tiêu chuẩn thanh toán khi nhận",
     "Scheduled weekly order for {item} normal processing queue",
-    "Cần đặt {item} cho phòng kế toán giao trong vòng 3 ngày làm việc",
+    "Cần đặt {item} cho phòng kế toán giao trong vòng {medium_time}",
     "Mid-tier business order {item} standard ground shipping",
-    "Khách quen đặt lại {item} giao theo lịch hẹn thứ năm tuần này",
-    "Routine hardware upgrade {item} deliver within normal SLA",
-    "Đơn hàng {item} gói vận chuyển nhanh tiêu chuẩn toàn quốc",
+    "Khách quen đặt lại {item} giao theo lịch hẹn tuần này",
+    "Routine hardware upgrade {item} deliver within {medium_time}",
+    "Đơn hàng {item} gói vận chuyển tiêu chuẩn toàn quốc trong {medium_time}",
     "Customer bought {item} standard packaging and normal delivery",
-    "Đặt mua {item} dùng cho lớp học tháng này giao bình thường",
+    "Đặt mua {item} dùng cho lớp học giao bình thường trong {medium_time}",
     "Replenish store shelf with {item} standard distribution cycle",
-    "Yêu cầu giao {item} trong 3 đến 5 ngày tại địa chỉ công ty",
-    "Mua {item} giao hàng tiêu chuẩn vào cuối tuần",
-    "Order {item} normal shipping 3 days",
+    "Yêu cầu giao {item} trong {medium_time} tại địa chỉ công ty",
+    "Tôi cần nhận {item} trong {medium_time}",
+    "Order {item} normal shipping {medium_time}",
 ]
 
 LOW_TEMPLATES = [
-    "No rush economy shipping for {item} deliver whenever available next month",
-    "Không gấp đặt trước {item} giao tiết kiệm cuối tháng cũng được",
+    "No rush economy shipping for {item} deliver within {long_time}",
+    "Không gấp đặt trước {item} giao tiết kiệm trong {long_time} cũng được",
     "Bulk inquiry and sample catalog for {item} flexible timeline",
-    "Đặt hàng dự trữ kho {item} không yêu cầu thời gian giao cụ thể",
-    "Pre-order future stock of {item} low priority economy freight",
-    "Mua thêm phụ kiện dự phòng {item} lúc nào tiện đường thì giao",
-    "Non-urgent restock {item} standard slow post",
-    "Khách hỏi tham khảo và đặt thử {item} giao chậm tiết kiệm chi phí",
-    "Optional archive supplies {item} no deadline next few weeks is fine",
-    "Đơn hàng khuyến mãi {item} chấp nhận thời gian chờ từ 10 đến 14 ngày",
-    "Low priority clearance bundle {item} economy ground parcel",
-    "Chưa cần dùng ngay đặt {item} để tháng sau có hàng giao sau",
-    "Routine backorder {item} consolidate with next monthly shipment",
-    "Gom đơn hàng nhỏ {item} gửi chung chuyến cuối tháng để giảm phí ship",
+    "Đặt hàng dự trữ kho {item} giao trong {long_time} không yêu cầu gấp",
+    "Pre-order future stock of {item} low priority economy freight {long_time}",
+    "Mua thêm phụ kiện dự phòng {item} giao trong vòng {long_time}",
+    "Non-urgent restock {item} standard slow post {long_time}",
+    "Khách hỏi tham khảo và đặt thử {item} giao chậm trong {long_time}",
+    "Optional archive supplies {item} no deadline within {long_time} is fine",
+    "Đơn hàng khuyến mãi {item} chấp nhận thời gian chờ {long_time}",
+    "Low priority clearance bundle {item} economy ground parcel {long_time}",
+    "Chưa cần dùng ngay đặt {item} để {long_time} sau giao cũng được",
+    "Routine backorder {item} consolidate with shipment in {long_time}",
+    "Gom đơn hàng nhỏ {item} gửi chung chuyến trong {long_time} để giảm phí ship",
     "Sample display items {item} no urgency at all",
-    "Đặt vật tư dự phòng {item} cho quý tới không cần gấp",
-    "Economy bulk order {item} flexible delivery window anytime",
-    "Quà tặng sự kiện cuối năm {item} đặt sớm giao từ từ trong 2 tuần",
+    "Đặt vật tư dự phòng {item} cho {long_time} tới không cần gấp",
+    "Economy bulk order {item} flexible delivery window {long_time}",
+    "Quà tặng sự kiện {item} đặt sớm giao từ từ trong {long_time}",
     "Non-critical {item} lowest shipping cost preferred",
-    "Bổ sung {item} giao lúc nào cũng được không vội",
-    "Đặt trước {item} giao chậm tiết kiệm không vội",
-    "Flexible timeline order {item} low urgency",
+    "Bổ sung {item} giao lúc nào cũng được trong {long_time} không vội",
+    "Tôi cần nhận {item} vào {long_time} tới",
+    "Tôi cần nhận {item} trong vòng {long_time}",
 ]
 
-# Shared items across classes so model learns urgency/context instead of memorizing nouns
+URGENT_TIMES = ["30 phút", "1 giờ", "2 giờ", "4 tiếng", "12 giờ", "24 giờ", "1 ngày", "2 hours", "1 day"]
+MEDIUM_TIMES = ["2 ngày", "3 ngày", "4 ngày", "5 ngày", "6 ngày", "7 ngày", "1 tuần", "3 to 5 days", "1 week"]
+LONG_TIMES = [
+    "10 ngày", "14 ngày", "15 ngày", "20 ngày", "30 ngày", "45 ngày", "60 ngày",
+    "2 tuần", "3 tuần", "1 tháng", "2 tháng", "6 tháng", "1 năm",
+    "15 days", "30 days", "2 weeks", "1 month", "1 year",
+]
+
 SHARED_ITEMS = [
     "máy chủ Dell PowerEdge", "bộ lưu điện UPS 3000VA", "thiết bị mạng Cisco Switch",
     "laptop văn phòng Core i5", "màn hình máy tính 24 inch", "bàn phím cơ không dây",
@@ -97,6 +105,7 @@ SHARED_ITEMS = [
 ]
 
 SHORT_NATURAL_SAMPLES = [
+    # High (urgent / <= 1 day)
     ("Giao hỏa tốc laptop cho sếp đi công tác chiều nay", "High"),
     ("Hỏng máy in tại quầy thu ngân cần thay gấp ngay", "High"),
     ("Urgent server crash need SSD replacement today", "High"),
@@ -105,6 +114,12 @@ SHORT_NATURAL_SAMPLES = [
     ("Cần gấp thuốc và thiết bị y tế giao hỏa tốc", "High"),
     ("Emergency order broken router at main office", "High"),
     ("Giao ngay trong ngày hôm nay không thể trễ", "High"),
+    ("Tôi cần nhận hàng trong 1 ngày", "High"),
+    ("Tôi cần nhận trong 2 giờ nữa", "High"),
+    ("toi can nhan hang trong ngay hom nay", "High"),
+    ("Need delivery within 4 hours urgently", "High"),
+
+    # Medium (standard / 2-7 days or 1 week)
     ("Mua 2 màn hình giao bình thường trong 3 ngày", "Medium"),
     ("Đặt laptop cho nhân viên giao giờ hành chính tuần này", "Medium"),
     ("Standard order wireless mouse and keyboard 3-5 days", "Medium"),
@@ -112,6 +127,16 @@ SHORT_NATURAL_SAMPLES = [
     ("Đơn hàng bình thường bộ phát WiFi giao trong tuần", "Medium"),
     ("Regular purchase printer toner normal delivery", "Medium"),
     ("Khách đặt mua máy in giao hàng tiêu chuẩn", "Medium"),
+    ("Tôi cần nhận hàng trong 1 tuần", "Medium"),
+    ("toi cần nhận hàng trong 1 tuần", "Medium"),
+    ("Tôi cần nhận trong 7 ngày", "Medium"),
+    ("toi cần nhận trong 7 ngày", "Medium"),
+    ("Tôi cần nhận trong vòng 5 ngày", "Medium"),
+    ("Giao hàng trong 3 ngày tới", "Medium"),
+    ("Tôi cần đặt hàng giao trong 2 ngày", "Medium"),
+    ("Deliver within 1 week standard shipping", "Medium"),
+
+    # Low (long / >= 8 days, months, years, no rush)
     ("Đặt thêm sổ tay tháng sau giao cũng được không gấp", "Low"),
     ("No rush ship whenever ready next month economy", "Low"),
     ("Mua dự phòng dây cáp giao chậm tiết kiệm phí", "Low"),
@@ -119,20 +144,31 @@ SHORT_NATURAL_SAMPLES = [
     ("Low priority sample order flexible delivery date", "Low"),
     ("Chưa cần gấp gom chung chuyến cuối tháng giao", "Low"),
     ("Economy shipping accessories no deadline", "Low"),
+    ("Tôi cần nhận trong vòng 15 ngày", "Low"),
+    ("toi cần nhận trong vòng 15 ngày", "Low"),
+    ("Tôi cần nhận trong 30 ngày", "Low"),
+    ("toi cần nhận trong 30 ngày", "Low"),
+    ("Tôi cần nhận hàng trong 1 tháng", "Low"),
+    ("Tôi cần hàng vào 1 năm tới", "Low"),
+    ("toi cần tên lửa vào 1 năm tới", "Low"),
+    ("Giao trong 2 tuần nữa cũng được", "Low"),
+    ("Đặt hàng giao sau 20 ngày không cần vội", "Low"),
+    ("Cần nhận sản phẩm trong 2 tháng tới", "Low"),
+    ("Delivery in 30 days no rush", "Low"),
 ]
 
 
-def generate_dataset(rows_per_class: int = 240) -> list[dict[str, str]]:
+def generate_dataset(rows_per_class: int = 300) -> list[dict[str, str]]:
     rng = random.Random(SEED)
     records: list[dict[str, str]] = []
 
     class_specs = [
-        ("High", HIGH_TEMPLATES),
-        ("Medium", MEDIUM_TEMPLATES),
-        ("Low", LOW_TEMPLATES),
+        ("High", HIGH_TEMPLATES, URGENT_TIMES),
+        ("Medium", MEDIUM_TEMPLATES, MEDIUM_TIMES),
+        ("Low", LOW_TEMPLATES, LONG_TIMES),
     ]
 
-    for label, templates in class_specs:
+    for label, templates, time_choices in class_specs:
         for idx in range(rows_per_class):
             tpl = templates[idx % len(templates)]
             item = rng.choice(SHARED_ITEMS)
@@ -144,11 +180,16 @@ def generate_dataset(rows_per_class: int = 240) -> list[dict[str, str]]:
                 " [verified customer]",
                 " - ghi chú khách hàng",
             ])
-            desc = f"{tpl.format(item=item)}{suffix}"
-            records.append({"product_description": desc, "priority": label})
+            desc = tpl.format(
+                item=item,
+                urgent_time=rng.choice(time_choices),
+                medium_time=rng.choice(time_choices),
+                long_time=rng.choice(time_choices),
+            )
+            records.append({"product_description": f"{desc}{suffix}", "priority": label})
 
     for text, label in SHORT_NATURAL_SAMPLES:
-        for _ in range(3):
+        for _ in range(4):
             records.append({"product_description": text, "priority": label})
 
     rng.shuffle(records)
@@ -156,7 +197,7 @@ def generate_dataset(rows_per_class: int = 240) -> list[dict[str, str]]:
 
 
 def main() -> None:
-    records = generate_dataset(rows_per_class=240)
+    records = generate_dataset(rows_per_class=300)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT_PATH.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["product_description", "priority"])

@@ -65,30 +65,33 @@ Client (Browser / API Consumer)
 
 ## 3. Tiền xử lý dữ liệu & Đánh giá mô hình ML
 
-### 3.1. Tiền xử lý văn bản (`app/services/text_utils.py`)
+### 3.1. Tiền xử lý văn bản & Chuẩn hóa thời hạn định lượng (`app/services/text_utils.py`)
 Trước khi đưa vào vector hóa, `product_description` đi qua hàm `normalize_text`:
-1. Chuẩn hóa Unicode dạng `NFC` và chuyển toàn bộ về chữ thường (giữ nguyên dấu tiếng Việt).
-2. Loại bỏ ký tự đặc biệt/dấu câu thừa bằng biểu thức chính quy (`[^\w\s]`).
-3. Chuẩn hóa khoảng trắng dư thừa.
+1. Chuẩn hóa Unicode dạng `NFC`, chữ thường, loại bỏ ký tự đặc biệt thừa và chuẩn hóa các lỗi gõ thiếu dấu phổ biến (`toi` → `tôi`, `khong` → `không`...).
+2. **Chuẩn hóa ngữ nghĩa thời hạn định lượng (Semantic Timeframe Normalization):** Quy đổi các cụm `<số> + <đơn vị>` (giờ, ngày, tuần, tháng, năm) về đơn vị ngày và ánh xạ thành token ngữ nghĩa trước khi vector hóa TF-IDF:
+   - $\le 1$ ngày (giờ, 24h, 1 ngày, trong ngày, hỏa tốc) → `sem_urgent`
+   - $2 \text{–} 7$ ngày (2–7 ngày, 1 tuần) → `sem_standard`
+   - $> 7$ ngày (10 ngày, 15 ngày, 30 ngày, 2 tuần, 1 tháng, 1 năm...) → `sem_long`
+   Việc này tránh hiện tượng TF-IDF nhầm chữ `"ngày"` trong `"trong 30 ngày"` với `"trong ngày"` của đơn hàng khẩn cấp.
+3. Gắn token ngữ cảnh có kiểm tra phủ định (ví dụ phân biệt `"cần gấp"` với `"không cần gấp"`).
 
-Sau đó văn bản được vector hóa bằng `TfidfVectorizer` hoặc `CountVectorizer` (`ngram_range=(1, 2)`, `max_features=5000`) trong một `sklearn.pipeline.Pipeline`.
+Sau đó văn bản được vector hóa bằng `TfidfVectorizer` (`sublinear_tf=True`, `ngram_range=(1, 2)`, `max_features=8000`) trong `sklearn.pipeline.Pipeline`.
 
 ### 3.2. Kết quả Benchmark 6 cấu hình (`ml/train_model.py`)
-Tập dữ liệu `data/orders_dataset.csv` gồm **786 mẫu** (80% train / 20% test phân tầng, đánh giá kèm 5-Fold Stratified Cross-Validation):
+Tập dữ liệu `data/orders_dataset.csv` gồm **1.080 mẫu** (80% train / 20% test phân tầng, đánh giá kèm 5-Fold Stratified Cross-Validation):
 
 | Pipeline (Vectorizer + Classifier) | Test Accuracy | Test F1-Macro | 5-Fold CV F1 | Thời gian (ms) |
 | :--- | :---: | :---: | :---: | :---: |
-| **TfidfVectorizer + LogisticRegression** *(Selected)* | **1.0000** | **1.0000** | **1.0000** | **471.04** |
-| TfidfVectorizer + RandomForestClassifier | 1.0000 | 1.0000 | 1.0000 | 3556.64 |
-| TfidfVectorizer + DecisionTreeClassifier | 1.0000 | 1.0000 | 0.9824 | 278.38 |
-| CountVectorizer + LogisticRegression | 1.0000 | 1.0000 | 1.0000 | 380.20 |
-| CountVectorizer + RandomForestClassifier | 1.0000 | 1.0000 | 1.0000 | 3099.76 |
-| CountVectorizer + DecisionTreeClassifier | 1.0000 | 1.0000 | 1.0000 | 264.62 |
+| **TfidfVectorizer + LogisticRegression** *(Selected)* | **1.0000** | **1.0000** | **1.0000** | **378.86** |
+| TfidfVectorizer + RandomForestClassifier | 1.0000 | 1.0000 | 1.0000 | 3243.82 |
+| TfidfVectorizer + DecisionTreeClassifier | 1.0000 | 1.0000 | 1.0000 | 339.26 |
+| CountVectorizer + LogisticRegression | 1.0000 | 1.0000 | 1.0000 | 297.26 |
+| CountVectorizer + RandomForestClassifier | 1.0000 | 1.0000 | 1.0000 | 3305.05 |
+| CountVectorizer + DecisionTreeClassifier | 1.0000 | 1.0000 | 1.0000 | 280.02 |
 
 **Nhận xét lựa chọn mô hình:**
-- `DecisionTreeClassifier` với TF-IDF có điểm `CV5-F1 = 0.9824` (thấp hơn và dễ overfit trên không gian đặc trưng thưa nhiều chiều).
-- `RandomForestClassifier` đạt độ chính xác cao nhưng thời gian huấn luyện (~3.56s) và kích thước `.pkl` lớn hơn nhiều.
-- `TfidfVectorizer + LogisticRegression` đạt độ chính xác tối đa trên tập kiểm thử & CV5, thời gian chạy nhanh (471ms), cho xác suất lớp mượt (`predict_proba`) và phù hợp nhất với giới hạn dung lượng serverless trên Vercel.
+- `RandomForestClassifier` đạt độ chính xác cao nhưng thời gian huấn luyện (~3.24s) và kích thước `.pkl` lớn hơn nhiều.
+- `TfidfVectorizer + LogisticRegression` đạt độ chính xác tối đa trên tập kiểm thử & CV5, thời gian chạy nhanh (378.86ms), cho xác suất lớp mượt (`predict_proba`) với độ tự tin cao (>95% cho các trường hợp rõ ràng) và phù hợp nhất với giới hạn dung lượng serverless trên Vercel.
 
 ---
 

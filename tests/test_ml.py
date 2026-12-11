@@ -7,7 +7,13 @@ from app.services.text_utils import normalize_text
 
 def test_normalize_text_preserves_vietnamese():
     raw = "  Khẩn cấp!! Giao hỏa tốc UPS-3000VA (SL: 2)...  "
-    assert normalize_text(raw) == "khẩn cấp giao hỏa tốc ups 3000va sl 2"
+    norm = normalize_text(raw)
+    assert "khẩn cấp giao hỏa tốc ups 3000va sl 2" in norm
+    assert "sem_urgent" in norm
+
+    assert "sem_standard" in normalize_text("toi cần nhận trong 7 ngày")
+    assert "sem_long" in normalize_text("toi cần nhận trong 30 ngày")
+    assert "sem_urgent" not in normalize_text("hỏi báo giá tham khảo không cần gấp")
 
 
 def test_ml_model_predicts_high_medium_low():
@@ -24,6 +30,16 @@ def test_ml_model_predicts_high_medium_low():
 
     low = ml.predict("Không gấp đặt trước sổ tay văn phòng giao chậm tiết kiệm cuối tháng")
     assert low["predicted_priority"] == "Low"
+
+
+def test_ml_quantitative_timeframes():
+    ml = get_ml_service()
+    assert ml.predict("toi cần nhận hàng trong 1 tuần")["predicted_priority"] == "Medium"
+    assert ml.predict("toi cần nhận trong 7 ngày")["predicted_priority"] == "Medium"
+    assert ml.predict("toi cần nhận trong vòng 15 ngày")["predicted_priority"] == "Low"
+    assert ml.predict("toi cần nhận trong 30 ngày")["predicted_priority"] == "Low"
+    assert ml.predict("toi cần tên lửa vào 1 năm tới")["predicted_priority"] == "Low"
+    assert ml.predict("tôi cần nhận hàng trong 2 giờ")["predicted_priority"] == "High"
 
 
 def test_supabase_supavisor_url_normalization():

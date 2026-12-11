@@ -1,7 +1,7 @@
 {
-  "dataset_size": 786,
-  "train_size": 628,
-  "test_size": 158,
+  "dataset_size": 1080,
+  "train_size": 864,
+  "test_size": 216,
   "classes": [
     "High",
     "Low",
@@ -21,38 +21,38 @@
       "test_accuracy": 1.0,
       "test_f1_macro": 1.0,
       "cv_f1_macro_mean": 1.0,
-      "train_eval_ms": 471.04,
+      "train_eval_ms": 378.86,
       "classification_report": {
         "High": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 70.0
         },
         "Low": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 74.0
         },
         "Medium": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 52.0
+          "support": 72.0
         },
         "accuracy": 1.0,
         "macro avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         },
         "weighted avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         }
       }
     },
@@ -63,38 +63,38 @@
       "test_accuracy": 1.0,
       "test_f1_macro": 1.0,
       "cv_f1_macro_mean": 1.0,
-      "train_eval_ms": 3556.64,
+      "train_eval_ms": 3243.82,
       "classification_report": {
         "High": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 70.0
         },
         "Low": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 74.0
         },
         "Medium": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 52.0
+          "support": 72.0
         },
         "accuracy": 1.0,
         "macro avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         },
         "weighted avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         }
       }
     },
@@ -104,39 +104,39 @@
       "classifier": "DecisionTreeClassifier",
       "test_accuracy": 1.0,
       "test_f1_macro": 1.0,
-      "cv_f1_macro_mean": 0.9824,
-      "train_eval_ms": 278.38,
+      "cv_f1_macro_mean": 1.0,
+      "train_eval_ms": 339.26,
       "classification_report": {
         "High": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 70.0
         },
         "Low": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 74.0
         },
         "Medium": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 52.0
+          "support": 72.0
         },
         "accuracy": 1.0,
         "macro avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         },
         "weighted avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         }
       }
     },
@@ -147,38 +147,38 @@
       "test_accuracy": 1.0,
       "test_f1_macro": 1.0,
       "cv_f1_macro_mean": 1.0,
-      "train_eval_ms": 380.2,
+      "train_eval_ms": 297.26,
       "classification_report": {
         "High": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 70.0
         },
         "Low": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 74.0
         },
         "Medium": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 52.0
+          "support": 72.0
         },
         "accuracy": 1.0,
         "macro avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         },
         "weighted avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         }
       }
     },
@@ -189,38 +189,38 @@
       "test_accuracy": 1.0,
       "test_f1_macro": 1.0,
       "cv_f1_macro_mean": 1.0,
-      "train_eval_ms": 3099.76,
+      "train_eval_ms": 3305.05,
       "classification_report": {
         "High": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 70.0
         },
         "Low": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 74.0
         },
         "Medium": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 52.0
+          "support": 72.0
         },
         "accuracy": 1.0,
         "macro avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         },
         "weighted avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         }
       }
     },
@@ -231,38 +231,38 @@
       "test_accuracy": 1.0,
       "test_f1_macro": 1.0,
       "cv_f1_macro_mean": 1.0,
-      "train_eval_ms": 264.62,
+      "train_eval_ms": 280.02,
       "classification_report": {
         "High": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 70.0
         },
         "Low": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 53.0
+          "support": 74.0
         },
         "Medium": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 52.0
+          "support": 72.0
         },
         "accuracy": 1.0,
         "macro avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         },
         "weighted avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 158.0
+          "support": 216.0
         }
       }
     }
